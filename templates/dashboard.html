@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StayConnect | Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- ================= WELCOME SECTION ================= -->
+<div class="card wide">
+    <h2>Welcome, {{ user }} 👋</h2>
+    <p style="color:#555;">
+        This is your <b>StayConnect Dashboard</b>.
+        Manage hostel activities, track complaints, and stay updated with notices.
+    </p>
+</div>
+
+<!-- ================= STATISTICS ================= -->
+<div class="stats-container">
+    <div class="stat-card blue">
+        <h4>Total Complaints</h4>
+        <b id="complaint-count">{{ complaints|length if complaints else 0 }}</b>
+        <p style="font-size:13px;">Reported issues</p>
+    </div>
+
+    <div class="stat-card green">
+        <h4>Active Notices</h4>
+        <b id="notice-count">{{ notices|length }}</b>
+        <p style="font-size:13px;">Announcements</p>
+    </div>
+
+    <div class="stat-card purple">
+        <h4>User Role</h4>
+        <b>{{ role }}</b>
+        <p style="font-size:13px;">Access level</p>
+    </div>
+</div>
+
+<!-- ================= QUICK ACTIONS ================= -->
+<div class="card wide">
+    <h3>Quick Actions</h3>
+    <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:10px;">
+
+        {% if role == "Parent" %}
+            <a href="/entry_exit" class="btn-blue" style="text-decoration:none;">🚪 Entry / Exit Logs</a>
+            <a href="/rules" class="btn-green" style="text-decoration:none;">📜 Rules & Policies</a>
+            <a href="/emergency" class="btn-green" style="text-decoration:none;">🚨 Emergency Contacts</a>
+            <a href="/notices" class="btn-green" style="text-decoration:none;">📢 Notices</a>
+            <a href="/parent_queries" class="btn-blue" style="text-decoration:none;">💬 My Queries</a>
+
+        {% elif role == "Student" %}
+            <a href="/complaints" class="btn-blue" style="text-decoration:none;">📌 View Complaints</a>
+            <a href="/notices" class="btn-green" style="text-decoration:none;">📢 View Notices</a>
+            <a href="/entry_exit" class="btn-blue" style="text-decoration:none;">🚪 Entry / Exit Logs</a>
+            <a href="/emergency" class="btn-green" style="text-decoration:none;">🚨 Emergency Contacts</a>
+            <a href="/resources" class="btn-blue" style="text-decoration:none;">📚 Resource Library</a>
+            <a href="/announcements" class="btn-blue" style="text-decoration:none;">🔔 Announcements</a>
+            <a href="/rules" class="btn-green" style="text-decoration:none;">📜 Rules & Policies</a>
+            <a href="/students" class="btn-blue" style="text-decoration:none;">📚 Students Records</a>
+
+        {% else %}
+            <a href="/complaints" class="btn-blue" style="text-decoration:none;">📌 View Complaints</a>
+            <a href="/notices" class="btn-green" style="text-decoration:none;">📢 View Notices</a>
+            <a href="/entry_exit" class="btn-blue" style="text-decoration:none;">🚪 Entry / Exit Logs</a>
+            <a href="/emergency" class="btn-green" style="text-decoration:none;">🚨 Emergency Contacts</a>
+            <a href="/resources" class="btn-blue" style="text-decoration:none;">📚 Resource Library</a>
+            <a href="/announcements" class="btn-blue" style="text-decoration:none;">🔔 Announcements</a>
+            <a href="/rules" class="btn-green" style="text-decoration:none;">📜 Rules & Policies</a>
+            <a href="/students" class="btn-blue" style="text-decoration:none;">📚 Students Records</a>
+            <a href="/parent_queries" class="btn-blue" style="text-decoration:none;">💬 Parent Queries</a>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<div class="card wide" style="text-align:center;">
+    <p style="font-size:13px; color:#777;">
+        © 2026 StayConnect | Smart Hostel Management System
+    </p>
+</div>
+
+<!-- ================= AUTO STATS REFRESH ================= -->
+<script>
+    setInterval(function() {
+        fetch('/get_stats')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('complaint-count').innerText = data.complaints;
+                document.getElementById('notice-count').innerText = data.notices;
+            })
+            .catch(err => console.log('Stats refresh failed:', err));
+    }, 30000);
+</script>
+
+</body>
+</html>

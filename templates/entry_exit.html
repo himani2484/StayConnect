@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Entry / Exit | StayConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+ 
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">🏠 Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+ 
+{% if role == "Admin" %}
+<div class="card wide">
+    <h2>Add Entry / Exit Log</h2>
+    <form action="/admin_add_entry_exit" method="post">
+        <input type="text" name="student_id" placeholder="Student ID" required>
+        <input type="text" name="student_name" placeholder="Student Name" required>
+        <select name="type" required>
+            <option value="">Select Type</option>
+            <option value="Entry">Entry</option>
+            <option value="Exit">Exit</option>
+        </select>
+        <input type="text" name="reason" placeholder="Reason" required>
+        <button class="btn-blue">Add Log</button>
+    </form>
+</div>
+{% endif %}
+ 
+<div class="card wide">
+    <h2>Entry / Exit Logs</h2>
+ 
+    {% if role == "Admin" %}
+    <div style="text-align:right; margin-bottom:14px;">
+        <a href="/delete_all_entry_exit"
+           style="background:#ef4444; color:white; padding:8px 18px;
+                  border-radius:8px; font-size:13px; text-decoration:none; font-weight:600;"
+           onclick="return confirm('Are you sure? This will delete ALL entry/exit logs!')">
+            🗑 Delete All Logs
+        </a>
+    </div>
+    {% endif %}
+ 
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student</th>
+                <th>Type</th>
+                <th>Reason</th>
+                <th>Date & Time</th>
+                {% if role == "Admin" %}
+                <th>Action</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+        {% for l in logs %}
+        <tr>
+            <td>{{ l.student_id }}</td>
+            <td>{{ l.student_name }}</td>
+            <td>
+                {% if l.type == 'Entry' %}
+                    <span style="padding:4px 10px; border-radius:12px; font-size:13px;
+                                 background:#dcfce7; color:#166534;">Entry</span>
+                {% else %}
+                    <span style="padding:4px 10px; border-radius:12px; font-size:13px;
+                                 background:#fee2e2; color:#991b1b;">Exit</span>
+                {% endif %}
+            </td>
+            <td>{{ l.reason }}</td>
+            <td>{{ l.date.strftime('%d-%m-%Y %H:%M') }}</td>
+            {% if role == "Admin" %}
+            <td>
+                <a href="/delete_entry_exit/{{ l.id }}"
+                   style="background:#ef4444; color:white; padding:6px 12px;
+                          border-radius:8px; font-size:12px; text-decoration:none;"
+                   onclick="return confirm('Delete this log?')">
+                    🗑 Delete
+                </a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+ 
+</body>
+</html>
+ 

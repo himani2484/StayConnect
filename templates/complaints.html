@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaints | StayConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">🏠 Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+{% if role == "Student" %}
+<div class="card wide">
+    <h2>Lodge Complaint</h2>
+    <form action="/add_complaint" method="post" enctype="multipart/form-data">
+        <input type="text" name="category" placeholder="Category" required>
+        <textarea name="description" placeholder="Complaint details" required></textarea>
+        <input type="file" name="image" accept="image/*">
+        <button class="btn-blue">Submit</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="card wide">
+    <h2>Complaint Status</h2>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Category</th>
+                <th>Lodge Date & Time</th> 
+                <th>Status</th>
+                <th>Image</th>
+                {% if role == "Admin" %}
+                <th>Action</th>
+                {% endif %}
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for c in complaints %}
+
+            <tr>
+                <td>{{ c.student }}</td>
+                <td>{{ c.category }}</td>
+                
+                <td style="font-size: 13px; color: #555; white-space: nowrap;">
+                    📅 {{ c.date.strftime('%d-%b-%Y | %I:%M %p') }}
+                </td>
+
+                <td>{{ c.status }}</td>
+                <td>
+                    {% if c.image %}
+                        <img src="{{ url_for('static', filename='uploads/' ~ c.image) }}"
+                             style="max-width:80px; width:80px; height:auto; border-radius:8px;">
+                    {% else %}
+                        No Image
+                    {% endif %}
+                </td>
+                {% if role == "Admin" %}
+                <td>
+                    <form action="/update_status/{{ c.id }}" method="post">
+                        <select name="status">
+                            <option value="Pending" {% if c.status=="Pending" %}selected{% endif %}>Pending</option>
+                            <option value="Resolved" {% if c.status=="Resolved" %}selected{% endif %}>Resolved</option>
+                        </select>
+                        <button class="btn-green" style="margin-top:6px;">Update</button>
+                    </form>
+                </td>
+                {% endif %}
+            </tr>
+
+            <tr>
+                <td colspan="{% if role == 'Admin' %}6{% else %}5{% endif %}"
+                    style="background:#f8fafc; padding:16px; border-bottom: 2px solid #e2e8f0;">
+
+                    {% set has_replies = [] %}
+                    {% for r in replies if r.complaint_id == c.id %}
+                        {% set _ = has_replies.append(1) %}
+                        <div style="
+                            padding: 10px 14px;
+                            border-radius: 10px;
+                            margin-bottom: 8px;
+                            background: {% if r.role == 'Admin' %}#eff6ff{% else %}#f0fdf4{% endif %};
+                            border-left: 4px solid {% if r.role == 'Admin' %}#2563eb{% else %}#16a34a{% endif %};
+                        ">
+                            <strong>{{ r.sender }}</strong>
+                            <span style="
+                                font-size: 11px;
+                                color: white;
+                                background: {% if r.role == 'Admin' %}#2563eb{% else %}#16a34a{% endif %};
+                                padding: 2px 8px;
+                                border-radius: 10px;
+                                margin-left: 6px;
+                            ">{{ r.role }}</span>
+                            
+                            <span style="font-size:12px; color:#6c757d; margin-left:8px; font-weight: 500;">
+                                💬 {{ r.date.strftime('%d-%b-%Y | %I:%M %p') }}
+                            </span>
+                            <p style="margin-top:6px; font-size:14px; color:#333;">{{ r.message }}</p>
+                        </div>
+                    {% endfor %}
+
+                    {% if has_replies|length == 0 %}
+                        <p style="font-size:13px; color:#aaa; margin-bottom:10px;">No replies yet.</p>
+                    {% endif %}
+
+                    {% if role == "Admin" or (role == "Student" and c.student == session.get('name')) %}
+                    <form action="/reply_complaint/{{ c.id }}" method="post"
+                          style="display:flex; gap:10px; margin-top:8px;">
+                        <input type="text" name="message"
+                               placeholder="Write a reply..."
+                               style="flex:1; padding:10px 14px; border-radius:8px;
+                                      border:1.5px solid #ddd; font-size:14px; outline:none;">
+                        <button class="btn-blue" style="padding:10px 20px; white-space:nowrap;">
+                            Send ➤
+                        </button>
+                    </form>
+                    {% endif %}
+
+                </td>
+            </tr>
+
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

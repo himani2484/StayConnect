@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Database | StayConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">🏠 Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+{% if role == "Admin" %}
+<div class="card wide">
+    <h2>Add Student</h2>
+    <form action="/add_student" method="post">
+        <input name="name" placeholder="Student Name" required>
+        <input name="roll_no" placeholder="Roll Number" required>
+        <input name="branch" placeholder="Branch" required>
+        <input name="year" placeholder="Year" required>
+        <input name="hostel" placeholder="Hostel Name" required>
+        <input name="room" placeholder="Room Number" required>
+        <input name="phone" placeholder="Phone Number" required>
+        <button class="btn-green">Add Student</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="card wide">
+    <h2>Student Records</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Branch</th>
+                <th>Year</th>
+                <th>Hostel</th>
+                <th>Room</th>
+                <th>Phone</th>
+                {% if role == "Admin" %}
+                <th>Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.roll_no }}</td>
+                <td>{{ s.branch }}</td>
+                <td>{{ s.year }}</td>
+                <td>{{ s.hostel }}</td>
+                <td>{{ s.room }}</td>
+                <td>{{ s.phone }}</td>
+                {% if role == "Admin" %}
+                <td style="display:flex; gap:8px;">
+                    <a href="/edit_student/{{ s.id }}"
+                       style="background:#2563eb; color:white; padding:6px 12px;
+                              border-radius:8px; font-size:12px; text-decoration:none;">
+                        ✏ Edit
+                    </a>
+                    <a href="/delete_student/{{ s.id }}"
+                       style="background:#ef4444; color:white; padding:6px 12px;
+                              border-radius:8px; font-size:12px; text-decoration:none;"
+                       onclick="return confirm('Delete this student?')">
+                        🗑 Delete
+                    </a>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

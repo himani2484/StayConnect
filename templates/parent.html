@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parent Portal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">Home</a>
+    
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</div>
+
+<div class="card wide">
+    <h2>Student Status</h2>
+    <p>Complaints: {{ complaints|length }}</p>
+    <p>Latest Notices Available</p>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Rule | StayConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">🏠 Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+<div class="card wide">
+    <h2>Edit Rule</h2>
+    <form action="/edit_rule/{{ r.id }}" method="post">
+        <textarea name="content" required>{{ r.content }}</textarea>
+        <button class="btn-blue">Save Changes</button>
+    </form>
+</div>
+</body>
+</html>

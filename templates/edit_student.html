@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student | StayConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">🏠 Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+<div class="card wide">
+    <h2>Edit Student Record</h2>
+    <form action="/edit_student/{{ s.id }}" method="post">
+        <input type="text" name="name" value="{{ s.name }}" placeholder="Full Name" required>
+        <input type="text" name="roll_no" value="{{ s.roll_no }}" placeholder="Roll Number" required>
+        <input type="text" name="branch" value="{{ s.branch }}" placeholder="Branch" required>
+        <input type="text" name="year" value="{{ s.year }}" placeholder="Year" required>
+        <input type="text" name="hostel" value="{{ s.hostel }}" placeholder="Hostel Name" required>
+        <input type="text" name="room" value="{{ s.room }}" placeholder="Room Number" required>
+        <input type="text" name="phone" value="{{ s.phone }}" placeholder="Phone Number" required>
+        <button class="btn-blue">Save Changes</button>
+    </form>
+</div>
+</body>
+</html>

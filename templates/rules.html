@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rules & Policies | StayConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">🏠 Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+{% if role == "Admin" %}
+<div class="card wide">
+    <h2>Add New Rule / Policy</h2>
+    <form action="/add_rule" method="post">
+        <textarea name="content" placeholder="Enter rule or policy" required></textarea>
+        <button class="btn-green">Add Rule</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="card wide">
+    <h2>Hostel Rules & Policies</h2>
+    <ul>
+        {% for r in rules %}
+        <li style="display:flex; justify-content:space-between; align-items:center;">
+            <span>{{ r.content }}</span>
+            {% if role == "Admin" %}
+            <div style="display:flex; gap:8px; margin-left:10px;">
+                <a href="/edit_rule/{{ r.id }}"
+                   style="background:#2563eb; color:white; padding:5px 12px;
+                          border-radius:8px; font-size:12px; text-decoration:none; white-space:nowrap;">
+                    ✏ Edit
+                </a>
+                <a href="/delete_rule/{{ r.id }}"
+                   style="background:#ef4444; color:white; padding:5px 12px;
+                          border-radius:8px; font-size:12px; text-decoration:none; white-space:nowrap;"
+                   onclick="return confirm('Delete this rule?')">
+                    🗑 Delete
+                </a>
+            </div>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>

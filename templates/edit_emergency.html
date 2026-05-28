@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Emergency Contact | StayConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">🏠 Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+<div class="card wide">
+    <h2>Edit Emergency Contact</h2>
+    <form action="/edit_emergency/{{ e.id }}" method="post">
+        <input type="text" name="title" value="{{ e.title }}" placeholder="Title" required>
+        <input type="text" name="contact" value="{{ e.contact }}" placeholder="Contact Number" required>
+        <button class="btn-blue">Save Changes</button>
+    </form>
+</div>
+</body>
+</html>

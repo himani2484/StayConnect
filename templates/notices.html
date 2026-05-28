@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notices</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">🏠 Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="card wide">
+    <h2>Notice Board</h2>
+    {% for n in notices %}
+    <div class="notice-box" style="border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 15px; text-align: left;">
+        <h4>{{ n.title }}</h4>
+        <p>{{ n.description }}</p>
+
+        {% if n.attachment %}
+        <p>
+            Attachment:
+            <a href="{{ url_for('static', filename='uploads/' + n.attachment) }}" target="_blank">
+                View / Download
+            </a>
+        </p>
+        {% if n.attachment.endswith(('png','jpg','jpeg','gif')) %}
+            <img src="{{ url_for('static', filename='uploads/' + n.attachment) }}" 
+                 style="max-width:300px; width:100%; height:auto; border-radius:8px; margin-bottom: 10px;">
+        {% endif %}
+        {% endif %}
+
+        <p style="margin: 4px 0; font-size: 13px; color: #555;">
+            📁 <strong>Category:</strong> {{ n.category if n.category else "General" }}
+        </p>
+        
+        <p style="margin: 4px 0; font-size: 13px; color: #555;">
+            📅 <strong>Posted On:</strong> {% if n.date %}{{ n.date.strftime('%d-%b-%Y | %I:%M %p') }}{% else %}No Date{% endif %}
+        </p>
+
+        {% if role == "Admin" %}
+        <div style="display:flex; gap:8px; margin-top:10px;">
+            <a href="/edit_notice/{{ n.id }}"
+               style="background:#2563eb; color:white; padding:5px 12px;
+                      border-radius:8px; font-size:12px; text-decoration:none;">
+                ✏ Edit
+            </a>
+            <a href="/delete_notice/{{ n.id }}"
+               style="background:#ef4444; color:white; padding:5px 12px;
+                      border-radius:8px; font-size:12px; text-decoration:none;"
+               onclick="return confirm('Delete this notice?')">
+                🗑 Delete
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+{% if role == "Admin" %}
+<div class="card wide">
+    <h2>Post Notice</h2>
+    <form action="/add_notice" method="POST" enctype="multipart/form-data">
+        <label>Title</label>
+        <input type="text" name="title" required>
+        <label>Description</label>
+        <textarea name="description" required></textarea>
+        <label>Attach File / Photo</label>
+        <input type="file" name="attachment">
+        <button type="submit" class="btn-blue">Add Notice</button>
+    </form>
+</div>
+{% endif %}
+</body>
+</html>

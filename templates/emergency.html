@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Contacts</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">🏠 Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+{% if role == "Admin" %}
+<div class="card wide">
+    <h2>Add Emergency Contact</h2>
+    <form action="/add_emergency" method="post">
+        <input type="text" name="title" placeholder="Title (e.g. Warden)" required>
+        <input type="text" name="contact" placeholder="Contact Number" required>
+        <button class="btn-blue">Add Contact</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="card wide">
+    <h2>Emergency Contacts</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Contact</th>
+                {% if role == "Admin" %}
+                <th>Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in contacts %}
+            <tr>
+                <td>{{ c.title }}</td>
+                <td>{{ c.contact }}</td>
+                {% if role == "Admin" %}
+                <td style="display:flex; gap:8px;">
+                    <a href="/edit_emergency/{{ c.id }}"
+                       style="background:#2563eb; color:white; padding:6px 12px;
+                              border-radius:8px; font-size:12px; text-decoration:none;">
+                        ✏ Edit
+                    </a>
+                    <a href="/delete_emergency/{{ c.id }}"
+                       style="background:#ef4444; color:white; padding:6px 12px;
+                              border-radius:8px; font-size:12px; text-decoration:none;"
+                       onclick="return confirm('Delete this contact?')">
+                        🗑 Delete
+                    </a>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

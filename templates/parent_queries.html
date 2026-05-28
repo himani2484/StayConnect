@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parent Queries | StayConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>StayConnect</h2>
+    <div>
+        <a href="/dashboard">🏠 Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- PARENT: Submit Query -->
+{% if role == "Parent" %}
+<div class="card wide">
+    <h2>Ask a Query 💬</h2>
+    <form action="/add_query" method="post">
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" placeholder="Write your query or suggestion here..." required></textarea>
+        <button class="btn-blue">Submit Query</button>
+    </form>
+</div>
+{% endif %}
+
+<!-- ALL QUERIES -->
+<div class="card wide">
+    <h2>{% if role == "Admin" %}All Parent Queries{% else %}My Queries{% endif %}</h2>
+
+    {% if queries %}
+        {% for q in queries %}
+        <div style="background:#f8fafc; border-radius:12px; padding:18px;
+                    margin-bottom:16px; border-left:4px solid #2563eb;">
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h4 style="color:#1e40af;">{{ q.subject }}</h4>
+                <span style="font-size:12px; color:#888;">{{ q.date.strftime('%d-%m-%Y %H:%M') }}</span>
+            </div>
+
+            {% if role == "Admin" %}
+            <p style="font-size:13px; color:#666; margin-top:4px;">
+                By: <b>{{ q.parent_name }}</b>
+            </p>
+            {% endif %}
+
+            <p style="margin-top:8px; font-size:14px;">{{ q.message }}</p>
+
+            <!-- Admin Reply -->
+            {% if q.reply %}
+            <div style="margin-top:12px; padding:12px 14px; background:#eff6ff;
+                        border-radius:10px; border-left:4px solid #2563eb;">
+                <strong style="font-size:13px; color:#1e40af;">Admin Reply:</strong>
+                <p style="margin-top:4px; font-size:14px;">{{ q.reply }}</p>
+            </div>
+            {% else %}
+            <p style="margin-top:10px; font-size:13px; color:#f59e0b;">
+                ⏳ Awaiting reply...
+            </p>
+            {% endif %}
+
+            <!-- Admin Reply Form -->
+            {% if role == "Admin" %}
+            <form action="/reply_query/{{ q.id }}" method="post"
+                  style="display:flex; gap:10px; margin-top:12px;">
+                <input type="text" name="reply"
+                       placeholder="Write reply..."
+                       value="{{ q.reply or '' }}"
+                       style="flex:1; padding:10px; border-radius:8px;
+                              border:1px solid #ddd; font-size:14px;">
+                <button class="btn-blue" style="padding:10px 20px;">
+                    {% if q.reply %}Update{% else %}Reply{% endif %}
+                </button>
+            </form>
+
+            <div style="margin-top:8px;">
+                <a href="/delete_query/{{ q.id }}"
+                   style="background:#ef4444; color:white; padding:5px 12px;
+                          border-radius:8px; font-size:12px; text-decoration:none;"
+                   onclick="return confirm('Delete this query?')">
+                    🗑 Delete
+                </a>
+            </div>
+            {% endif %}
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="color:#888;">No queries yet.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
